@@ -50,10 +50,12 @@ async function fetchToken(): Promise<string> {
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body,
+    redirect: "error",
+    signal: AbortSignal.timeout(15_000),
   });
 
   if (!response.ok) {
-    const text = await response.text();
+    const text = (await response.text()).slice(0, 500);
     throw new Error(
       `Failed to obtain access token: ${response.status} ${response.statusText} — ${text}`
     );

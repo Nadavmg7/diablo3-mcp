@@ -1,3 +1,14 @@
 node_modules/
 dist/
+
+# Secrets — never commit real credentials
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs / OS
+*.log
+npm-debug.log*
+.DS_Store
